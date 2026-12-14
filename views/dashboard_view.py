@@ -5,7 +5,7 @@ class DashboardView(tk.Frame):
     def __init__(self, parent, auth_controller, user_data):
         super().__init__(parent, bg="#f4f6f9")
         self.auth_controller = auth_controller
-        self.user_data = user_data  # Dictionary berisi id, username, nama_lengkap, role
+        self.user_data = user_data
         self.setup_ui()
 
     def setup_ui(self):
@@ -37,7 +37,6 @@ class DashboardView(tk.Frame):
         )
         lbl_menu.pack(pady=(0, 6))
 
-        # Informasi Sapaan Nama & Role sesuai Wireframe
         teks_sapaan = (
             f"Selamat Datang Kembali : {self.user_data['nama_lengkap']}, "
             f"Anda Sebagai : {self.user_data['role'].capitalize()}"
@@ -55,7 +54,7 @@ class DashboardView(tk.Frame):
         self.btn_pasien = tk.Button(
             content, text="Manajemen Data Pasien", font=("Segoe UI", 10, "bold"),
             bg="#0ea5e9", fg="white", relief="flat", pady=8, cursor="hand2",
-            command=lambda: self.info_modul("Manajemen Data Pasien (Pertemuan 11)")
+            command=self.auth_controller.buka_manajemen_pasien
         )
         self.btn_pasien.pack(fill="x", pady=5)
 
@@ -76,11 +75,12 @@ class DashboardView(tk.Frame):
         self.btn_rm = tk.Button(
             content, text="Input Data Rekam Medis", font=("Segoe UI", 10, "bold"),
             bg=bg_rm, fg="white", relief="flat", pady=8, state=state_rm,
+            cursor="hand2" if role == "dokter" else "arrow",
             command=lambda: self.info_modul("Input Data Rekam Medis (Pertemuan 12)")
         )
         self.btn_rm.pack(fill="x", pady=5)
 
-        # 4. Footer Bawah sesuai Wireframe
+        # 4. Footer Bawah
         footer = tk.Frame(self, bg="#e2e8f0", pady=8)
         footer.pack(side="bottom", fill="x")
         lbl_footer = tk.Label(

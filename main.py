@@ -4,10 +4,9 @@ from controllers.auth_controller import AuthController
 def main():
     root = tk.Tk()
     root.title('Sistem Informasi Rekam Medis - "Klinik Sehat Nusantara"')
-    root.geometry("800x520")
-    root.minsize(700, 480)
+    root.geometry("980x580")
+    root.minsize(880, 540)
 
-    # Inisialisasi Controller Utama & tampilkan halaman Login
     app_controller = AuthController(root)
     app_controller.tampilkan_login()
 

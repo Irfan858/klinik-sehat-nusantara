@@ -3,6 +3,7 @@ from models.user_model import UserModel
 from views.login_view import LoginView
 from views.dashboard_view import DashboardView
 from controllers.user_controller import UserController
+from controllers.pasien_controller import PasienController
 
 class AuthController:
     def __init__(self, root):
@@ -12,30 +13,29 @@ class AuthController:
         self.current_frame = None
 
     def ganti_frame(self, frame_baru):
-        """Menghapus frame lama dan menampilkan frame baru di jendela utama."""
         if self.current_frame is not None:
             self.current_frame.destroy()
         self.current_frame = frame_baru
         self.current_frame.pack(fill="both", expand=True)
 
     def tampilkan_login(self):
-        """Menampilkan Halaman Login."""
         self.current_user = None
         login_frame = LoginView(self.root, self)
         self.ganti_frame(login_frame)
 
     def tampilkan_beranda(self):
-        """Menampilkan Halaman Menu Utama (Beranda) sesuai user yang login."""
         dashboard_frame = DashboardView(self.root, self, self.current_user)
         self.ganti_frame(dashboard_frame)
 
     def buka_manajemen_user(self):
-        """Membuka modul Manajemen Petugas & Dokter (Fitur 3)."""
         user_controller = UserController(self)
         user_controller.tampilkan_daftar_user()
 
+    def buka_manajemen_pasien(self):
+        pasien_controller = PasienController(self)
+        pasien_controller.tampilkan_halaman_pasien()
+
     def proses_login(self, username, password):
-        """Validasi input dan autentikasi ke database SQLite."""
         if not username or not password:
             messagebox.showwarning("Validasi Input", "Username dan Password tidak boleh kosong!")
             return
@@ -55,7 +55,6 @@ class AuthController:
             )
 
     def proses_logout(self):
-        """Konfirmasi logout sesuai Activity Diagram Logout."""
         konfirmasi = messagebox.askyesno(
             "Konfirmasi Logout",
             "Apakah Anda yakin ingin keluar dari sistem?"
